@@ -1,0 +1,52 @@
+<mvc:View xmlns:columnmenu="sap.m.table.columnmenu" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.ui.layout.form"
+          controllerName="ey.ap.acc.controller.View2" >
+
+  <Page title="Page 2" showNavButton="true" navButtonPress="onGoToBackPage">
+
+  <ObjectHeader intro="{healthBenefit}"
+                title="{name}"
+                icon="{image}"
+                number="{price}"
+                numberUnit="{curr}"> 
+  </ObjectHeader>
+
+  <!--Tabstrip-->
+  <IconTabBar>
+	<items>
+		<!--Tab1-->
+		<IconTabFilter text="More Info" icon="sap-icon://warning">
+			<HBox alignItems="Stretch">
+			<f:SimpleForm >
+				<f:content>
+					<Label text="Name"></Label>
+					<Text text="{name}"></Text>
+					<Label text="Color"></Label>
+					<Text text="{color}"></Text>
+					<Label text="Status"></Label>
+					<Text text="{taste} : {availability}"></Text>
+					<Label text="Cost"></Label>
+					<Text text="{price} : {curr}"></Text>
+
+				</f:content>
+			</f:SimpleForm>
+			</HBox>
+	    </IconTabFilter>
+		<!--Tab2-->
+		<IconTabFilter text="Supplier" icon="sap-icon://supplier"></IconTabFilter>
+		<!--Tab1-->
+		<IconTabFilter text="Cities" icon="sap-icon://home"></IconTabFilter>
+	 
+	</items>
+  </IconTabBar>
+
+  <footer>
+    <Toolbar >
+        <ToolbarSpacer></ToolbarSpacer>
+        <Button text="Save" type="Accept" icon="sap-icon://save" press="onSave"></Button>
+        <Button text="Cancel" type="Emphasized" icon="sap-icon://cancel" press="onCancel"></Button>
+    </Toolbar>
+  </footer>
+           
+  </Page>
+
+</mvc:View>

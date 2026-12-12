@@ -1,0 +1,6 @@
+{
+  "sap.app": {
+    "id": "ui5project",
+    "type": "application"
+  }
+}

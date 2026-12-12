@@ -1,0 +1,78 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"
+          xmlns:f="sap.ui.layout.form"
+          xmlns:t="sap.ui.table"
+          controllerName="ui5project.controller.Main" >
+
+    <t:Table id="idMyTable"  rows="{/empTab}" selectionMode="Single" rowSelectionChange="onRowSelect" >
+    <t:columns>
+        <t:Column>
+          <Label text="{i18n>XLBL_EMPID}" labelFor="empId"></Label>
+          <t:template>
+            <Text text="{empId}"></Text>
+          </t:template>
+        </t:Column>
+        <t:Column>
+            <Label text="{i18n>XLBL_EMPNAME}" labelFor="empName"></Label>
+            <t:template>
+              <Input value="{path: 'empName', formatter: '.formatter.convertName'}" />
+              
+              <!-- <Input value="{empName}"/> -->
+            </t:template>
+        </t:Column>
+        <t:Column label="{i18n>XLBL_SALARY}">
+            <t:template>
+              <Text text="{ 
+                            parts: [ {path: 'salary'}, {path: 'currency'} ],
+                            formatter: '.formatter.getSalary' 
+                            }" />
+            </t:template>
+        </t:Column>
+        <t:Column label="{i18n>XLBL_GENDER}">
+            <t:template>
+              <Image src="{gender}" width="28px" height="28px"/>
+            </t:template>
+        </t:Column>
+        <t:Column label="{i18n>XLBL_MSTAT}">
+            <t:template>
+              <Select selectedKey="{msat}">
+                <items>
+                    <core:Item key="M" text="Married" />
+                    <core:Item key="U" text="Unknown" />
+                    <core:Item key="S" text="Single" />
+                </items>
+              </Select>
+            </t:template>
+        </t:Column>
+        <t:Column label="{i18n>XLBL_RATE}">
+          <t:template>
+            <RatingIndicator value="{rating}" iconSize="20px"></RatingIndicator>
+          </t:template>
+        </t:Column>
+
+        
+    </t:columns>
+    </t:Table>
+
+    <f:SimpleForm title="{i18n>XLBL_EMPDATA}" editable="true" id="idSparta">
+      <f:content>
+        <Label text="{i18n>XLBL_EMPID}" labelFor="empId"></Label>
+        <Input width="100px" id="idEmpId" value="{empId}" enabled="{/empStr/sparta}"></Input>
+        <Label text="{i18n>XLBL_EMPNAME}" labelFor="empName"></Label>
+        <Input width="200px" id="idEmpName" value="{empName}" enabled="{/empStr/sparta}"></Input>
+        <Label text="{i18n>XLBL_SALARY}" labelFor="salary"></Label>
+        <Input width="90px" id="idEmpSalary" value="{salary}" enabled="{/empStr/sparta}"></Input>
+        <Label text="{i18n>XLBL_CURRENCY}" labelFor="currency"></Label> 
+        <Input width="80px" id="idCurrency" value="{currency}" enabled="{/empStr/sparta}"></Input>
+        <Label text="{i18n>XLBL_SMOKER}" labelFor="smoker"></Label>
+        <CheckBox id="idSmoker" selected="{smoker}" enabled="{/empStr/sparta}"></CheckBox>
+      </f:content>
+    </f:SimpleForm>
+
+    <Button text="{i18n>XBTN_SHOW}" press="onShowData"></Button>
+    <Button text="{i18n>XBTN_CHANGE}" press="onChangeData"></Button>
+    <Button text="{i18n>XBTN_READ}" press="onSparta"></Button>
+    <Button text="{i18n>XBTN_CLICK}" press="onButtonPress"/>
+    
+    <Button text="{i18n>XBTN_FLIP}" press="onFlipflop"></Button>
+
+</mvc:View>
